@@ -4,7 +4,7 @@ Base independiente en **Go + Fiber v3 + PostgreSQL**. Todo el código y la confi
 
 ## Iniciar en desarrollo
 
-Ejecuta los comandos desde `server/`. En este equipo ya se generó un `.env` local con secretos aleatorios; se excluye de Git. Para una instalación nueva:
+Ejecuta los comandos desde la raíz de este repositorio. En este equipo ya se generó un `.env` local con secretos aleatorios; se excluye de Git. Para una instalación nueva:
 
 ```bash
 cp .env.example .env
@@ -30,7 +30,7 @@ El servicio Compose es exclusivamente para desarrollo local. Conserva la base en
 ## Estructura
 
 ```text
-server/
+backend-go-mision-sucre-espinal/
 ├── cmd/api/                 Migraciones, seed único y API
 ├── internal/
 │   ├── config/              Lectura y validación del entorno
@@ -44,7 +44,7 @@ server/
 └── go.sum
 ```
 
-Las migraciones versionadas en `internal/database/migrations/` se incluyen en el ejecutable y se aplican al iniciar. Un bloqueo de PostgreSQL serializa inicializaciones simultáneas. Las consultas usan parámetros de pgx. El archivo antiguo `../database-schema.sql` es una referencia, **no se ejecuta**: contiene `DROP TABLE` y todavía requiere adaptar el modelo de solicitudes de nuevo ingreso.
+Las migraciones versionadas en `internal/database/migrations/` se incluyen en el ejecutable y se aplican al iniciar. Un bloqueo de PostgreSQL serializa inicializaciones simultáneas. Las consultas usan parámetros de pgx. El archivo antiguo `../frontend-mision-sucre-espinal/database-schema.sql` es una referencia, **no se ejecuta**: contiene `DROP TABLE` y todavía requiere adaptar el modelo de solicitudes de nuevo ingreso.
 
 ## Base implementada
 
